@@ -1,6 +1,6 @@
 services:
   qwen:
-    image: ghcr.io/huggingface/text-generation-inference:latest
+    image: ghcr.io/huggingface/text-generation-inference:3.3.6
     container_name: qwen
     env_file:
       - .env.llm

@@ -2,11 +2,17 @@ from src.infrastructure.llm.hf_base_gateway import BaseHuggingFaceGateway
 
 
 class QwenGateway(BaseHuggingFaceGateway):
+    """Класс-шлюз для работы с моделью Qwen через API Hugging Face.
+
+    Наследует базовую функциональность от BaseHuggingFaceGateway и
+    задаёт параметры генерации, оптимальные для модели Qwen.
+    """
+
     def __init__(self, base_url: str):
         super().__init__(
             base_url,
             temperature=0.8,
             top_p=0.9,
-            max_tokens=220,
+            max_tokens=200,
             model_name="tgi",
         )

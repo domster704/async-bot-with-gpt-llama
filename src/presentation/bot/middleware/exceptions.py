@@ -1,0 +1,2 @@
+class DependencyInjectionChatServiceNoFoundError(Exception):
+    pass

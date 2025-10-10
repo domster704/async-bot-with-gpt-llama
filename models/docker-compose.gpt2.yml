@@ -1,6 +1,6 @@
 services:
   gpt2:
-    image: ghcr.io/huggingface/text-generation-inference:latest
+    image: ghcr.io/huggingface/text-generation-inference:3.3.6
     container_name: gpt2
     env_file:
       - .env.llm
