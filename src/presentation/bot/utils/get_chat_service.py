@@ -9,7 +9,7 @@ from src.presentation.bot.middleware.exceptions import (
 
 
 async def get_chat_service(
-        state: FSMContext, chat_service: DependencyInjectionChatService
+    state: FSMContext, chat_service: DependencyInjectionChatService
 ) -> ChatService:
     """Извлекает экземпляр ChatService, соответствующий выбранной пользователем модели
 

@@ -75,6 +75,7 @@ class BaseHuggingFaceGateway(LLMGateway):
                 messages=[m.__dict__ for m in messages],
                 **self._params,
             )
+            print(response)
             return response.choices[0].message.content.strip()
 
         except (InferenceTimeoutError, HTTPError) as e:

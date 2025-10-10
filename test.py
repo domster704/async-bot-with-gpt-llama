@@ -29,7 +29,7 @@ Backstory: {story_intro}
 
     messages = [
         {"role": "system", "content": system_prompt},
-        {"role": "assistant", "content": "The story begins."}
+        {"role": "assistant", "content": "The story begins."},
     ]
 
     while True:
