@@ -1,0 +1,26 @@
+services:
+  qwen:
+    image: ghcr.io/huggingface/text-generation-inference:latest
+    container_name: qwen
+    env_file:
+      - .env.llm
+    ports:
+      - "8050:80"
+    environment:
+      - MODEL_ID=Qwen/Qwen2.5-1.5B-Instruct
+      - TRUST_REMOTE_CODE=true
+    volumes:
+      - hugs_cache_qwen:/data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [ gpu ]
+    shm_size: 32gb
+    restart: unless-stopped
+
+
+volumes:
+  hugs_cache_qwen:

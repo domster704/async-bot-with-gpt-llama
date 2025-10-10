@@ -1,3 +1,4 @@
+import traceback
 from typing import Callable, Awaitable, Any
 
 from aiogram import BaseMiddleware
@@ -15,5 +16,6 @@ class ErrorHandlerMiddleware(BaseMiddleware):
             return await handler(event, data)
         except Exception as e:
             print(f"Ошибка при обработке {event}: {e}")
+            print(traceback.format_exc())
             if hasattr(event, "message"):
                 await event.message.answer("Произошла ошибка. Попробуй позже.")

@@ -1,0 +1,26 @@
+services:
+  gpt2:
+    image: ghcr.io/huggingface/text-generation-inference:latest
+    container_name: gpt2
+    env_file:
+      - .env.llm
+    ports:
+      - "8080:80"
+    environment:
+      - MODEL_ID=ai-forever/rugpt3large_based_on_gpt2
+      - TRUST_REMOTE_CODE=true
+    volumes:
+      - hugs_cache:/data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [ gpu ]
+    shm_size: 32gb
+    restart: unless-stopped
+
+
+volumes:
+  hugs_cache:

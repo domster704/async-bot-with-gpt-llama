@@ -9,8 +9,8 @@ ROOT_PATH = Path(sys.path[1])
 class Settings(BaseSettings):
     bot_token: str
     hf_token: str
-    llm_model_1: str = "meta-llama/Llama-2-7b-chat-hf"
-    llm_model_2: str = "ai-forever/rugpt3medium_based_on_gpt2"
+    llama_model_url: str
+    qwen_model_url: str
 
     model_config = SettingsConfigDict(
         env_file=ROOT_PATH / ".env",
