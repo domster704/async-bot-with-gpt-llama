@@ -17,9 +17,8 @@ start_router = Router()
 
 
 @start_router.message(Command("start"))
-async def start_story(message: Message):
+async def start_story(message: Message, state: FSMContext):
     """Обрабатывает команду /start и предлагает пользователю выбрать модель"""
-
     await message.answer(
         "Привет, это бот, который создает легенды! Выберете модель для генерации истории",
         reply_markup=model_choice_keyboard(),

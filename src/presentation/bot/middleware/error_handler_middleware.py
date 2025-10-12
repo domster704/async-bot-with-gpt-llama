@@ -4,6 +4,8 @@ from typing import Callable, Awaitable, Any
 from aiogram import BaseMiddleware
 from aiogram.types import Update
 
+from src.infrastructure.logging.logger import logger
+
 
 class ErrorHandlerMiddleware(BaseMiddleware):
     """Middleware для обработки исключений во время работы бота.
@@ -39,7 +41,7 @@ class ErrorHandlerMiddleware(BaseMiddleware):
         try:
             return await handler(event, data)
         except Exception as e:
-            print(f"Ошибка при обработке {event}: {e}")
-            print(traceback.format_exc())
+            logger.error(f"Ошибка при обработке {event}: {e}")
+            logger.error(traceback.format_exc())
             if hasattr(event, "message"):
                 await event.message.answer("Произошла ошибка. Попробуй позже.")

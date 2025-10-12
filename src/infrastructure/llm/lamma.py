@@ -13,6 +13,6 @@ class LLaMAGateway(BaseHuggingFaceGateway):
             base_url,
             temperature=0.7,
             top_p=0.9,
-            max_tokens=200,
+            max_tokens=230,
             model_name="tgi",
         )

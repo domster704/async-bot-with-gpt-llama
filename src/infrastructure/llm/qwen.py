@@ -11,8 +11,8 @@ class QwenGateway(BaseHuggingFaceGateway):
     def __init__(self, base_url: str):
         super().__init__(
             base_url,
-            temperature=0.8,
-            top_p=0.9,
+            temperature=0.7,
+            top_p=0.85,
             max_tokens=200,
             model_name="tgi",
         )

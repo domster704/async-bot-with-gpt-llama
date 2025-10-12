@@ -6,6 +6,7 @@ from requests import HTTPError
 
 from src.domain.entities.message import Message
 from src.domain.interfaces.llm import LLMGateway
+from src.infrastructure.logging.logger import logger
 
 
 class BaseHuggingFaceGateway(LLMGateway):
@@ -21,13 +22,14 @@ class BaseHuggingFaceGateway(LLMGateway):
     """
 
     def __init__(
-        self,
-        base_url: str,
-        *,
-        temperature: float,
-        top_p: float,
-        max_tokens: int,
-        model_name: str = "tgi",
+            self,
+            base_url: str,
+            *,
+            temperature: float,
+            top_p: float,
+            max_tokens: int,
+            model_name: str = "tgi",
+            max_retries: int = 2,
     ):
         """Инициализирует базовый шлюз для модели Hugging Face
 
@@ -37,6 +39,7 @@ class BaseHuggingFaceGateway(LLMGateway):
             top_p (float): Параметр nucleus sampling. Выбирается минимальное множество токенов, суммарная вероятность которых ≥ top_p
             max_tokens (int): Максимальное количество генерируемых токенов
             model_name (str, optional): Название модели Text Generation Inference
+            max_retries (int, optional): Количество повторных попыток при ошибках
         """
         self._client = InferenceClient(base_url)
         self._params = {
@@ -44,8 +47,10 @@ class BaseHuggingFaceGateway(LLMGateway):
             "temperature": temperature,
             "top_p": top_p,
             "max_tokens": max_tokens,
+            "presence_penalty": 0.6,
+            "frequency_penalty": 0.8,
         }
-        self._max_retries = 2
+        self._max_retries = max_retries
 
     async def chat(self, messages: list[Message]) -> str | None:
         def _sync_call() -> str | None:
@@ -75,18 +80,17 @@ class BaseHuggingFaceGateway(LLMGateway):
                 messages=[m.__dict__ for m in messages],
                 **self._params,
             )
-            print(response)
             return response.choices[0].message.content.strip()
 
         except (InferenceTimeoutError, HTTPError) as e:
-            print(f"BaseHuggingFaceGateway._perform_request", e.__class__, e)
+            logger.error(f"BaseHuggingFaceGateway._perform_request", e.__class__, e)
             raise
 
     def _retry_call(
-        self,
-        func: Callable[[], str | None],
-        *,
-        max_retries: int,
+            self,
+            func: Callable[[], str | None],
+            *,
+            max_retries: int,
     ) -> str | None:
         """Выполняет функцию с автоматическими повторными попытками при ошибках
 
@@ -102,7 +106,7 @@ class BaseHuggingFaceGateway(LLMGateway):
             try:
                 return func()
             except (InferenceTimeoutError, HTTPError) as e:
-                print(f"Попытка {attempt}/{max_retries}...")
+                logger.warn(f"Попытка {attempt}/{max_retries}")
                 last_exception = e
-        print("Все попытки ошибочны:", last_exception)
+        logger.warn("Все попытки ошибочны:", last_exception)
         return None

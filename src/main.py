@@ -11,10 +11,10 @@ from src.presentation.bot.middleware.di_middleware import DependencyInjectionCha
 
 async def main():
     llama = LLaMAGateway(settings.llama_model_url)
-    chat_service_llama = ChatService(llama)
+    chat_service_llama = ChatService(llama, ModelType.LLaMA)
 
     qwen = QwenGateway(settings.qwen_model_url)
-    chat_service_qwen = ChatService(qwen)
+    chat_service_qwen = ChatService(qwen, ModelType.Qwen)
 
     helpers = DependencyInjectionChatService(
         services={

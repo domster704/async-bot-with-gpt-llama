@@ -9,14 +9,14 @@ def test_valid_text_value_object():
     assert obj.value == text
 
 
-@pytest.mark.parametrize("invalid", ["", "   ", None])
+@pytest.mark.parametrize("invalid", ["", " ", None])
 def test_invalid_text_value_object_empty(invalid):
     with pytest.raises(ValueError):
         TextValueObject(value=invalid)
 
 
 def test_invalid_text_value_object_too_long():
-    long_text = "a" * (TEXT_MAX_LENGTH + 1)
+    long_text = "1" * (TEXT_MAX_LENGTH + 1)
     with pytest.raises(ValueError):
         TextValueObject(value=long_text)
 

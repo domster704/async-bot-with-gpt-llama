@@ -1,4 +1,5 @@
-from aiogram import Router
+from aiogram import Router, F
+from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
@@ -14,7 +15,7 @@ from src.presentation.bot.utils.get_chat_service import get_chat_service
 chat_router = Router()
 
 
-@chat_router.message(ChatStates.chatting)
+@chat_router.message(ChatStates.chatting, F.text & ~F.text.startswith("/"))
 async def chat_handler(
     message: Message,
     state: FSMContext,
