@@ -28,6 +28,8 @@ class BaseHuggingFaceGateway(LLMGateway):
             temperature: float,
             top_p: float,
             max_tokens: int,
+            presence_penalty: float | None = None,
+            frequency_penalty: float | None = None,
             model_name: str = "tgi",
             max_retries: int = 2,
     ):
@@ -38,6 +40,8 @@ class BaseHuggingFaceGateway(LLMGateway):
             temperature (float): Температура генерации (контроль креативности)
             top_p (float): Параметр nucleus sampling. Выбирается минимальное множество токенов, суммарная вероятность которых ≥ top_p
             max_tokens (int): Максимальное количество генерируемых токенов
+            presence_penalty (float | None, optional): Параметр для штрафа за повторение слов. Штраф за присутствие ранее использованных токенов в тексте
+            frequency_penalty (float | None, optional): Параметр для штрафа за повторение слов. Штраф за частоту повторения токенов
             model_name (str, optional): Название модели Text Generation Inference
             max_retries (int, optional): Количество повторных попыток при ошибках
         """
@@ -47,8 +51,8 @@ class BaseHuggingFaceGateway(LLMGateway):
             "temperature": temperature,
             "top_p": top_p,
             "max_tokens": max_tokens,
-            "presence_penalty": 0.6,
-            "frequency_penalty": 0.8,
+            "presence_penalty": presence_penalty,
+            "frequency_penalty": frequency_penalty,
         }
         self._max_retries = max_retries
 

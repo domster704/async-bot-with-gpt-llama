@@ -48,8 +48,7 @@ class ChatService:
             list[Message]: Начальный список сообщений для диалога
         """
         base_prompt = PROMPTS.get(self._model_type, LLAMA_SYSTEM_PROMPT)
-        system_prompt = (f"{base_prompt}\n\nBackstory: {story_intro.strip()}"
-                         f"The story has begun. Describe the opening scene of the adventure, not a summary")
+        system_prompt = f"{base_prompt}\n\nBackstory: {story_intro.strip()}"
         return [
             Message(role=MessageRole.SYSTEM.value, content=system_prompt),
             Message(role=MessageRole.ASSISTANT.value, content="The story begins."),
