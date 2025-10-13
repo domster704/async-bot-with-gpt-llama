@@ -1,5 +1,4 @@
 from aiogram import Router, F
-from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
@@ -13,6 +12,36 @@ from src.presentation.bot.states.chat_ import ChatStates
 from src.presentation.bot.utils.get_chat_service import get_chat_service
 
 chat_router = Router()
+
+
+@chat_router.message(ChatStates.waiting_for_story_intro)
+async def handle_story_intro(
+    message: Message, state: FSMContext, chat_service: DependencyInjectionChatService
+) -> None:
+    """Обрабатывает ввод предыстории легенды пользователем.
+
+    На этом этапе бот:
+        1. Получает выбранную пользователем модель.
+        2. Создаёт начальные сообщения с системным промптом и вступлением.
+        3. Сохраняет историю сообщений в состоянии FSM.
+        4. Переводит пользователя в режим общения с моделью.
+    """
+    try:
+        service: ChatService = await get_chat_service(state, chat_service)
+    except (DependencyInjectionChatServiceNoFoundError, ValueError) as e:
+        await message.answer(
+            "Не удалось найти модель для генерации истории. Попробуйте выбрать заново с /start."
+        )
+        return None
+
+    story_intro = message.text
+    history: list[MessageEntity] = await service.start_story(story_intro)
+
+    await state.update_data(messages=history)
+    await state.set_state(ChatStates.chatting)
+
+    await message.answer("⭐️ История началась... Какое ваше первое действие?")
+    return None
 
 
 @chat_router.message(ChatStates.chatting, F.text & ~F.text.startswith("/"))

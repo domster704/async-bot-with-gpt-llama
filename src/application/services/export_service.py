@@ -9,7 +9,9 @@ from src.infrastructure.logging.logger import logger
 class ExportService:
     """Сервис для экспорта истории диалога в JSON (в памяти)"""
 
-    async def export_messages(self, user_id: int, messages: list[Message]) -> tuple[str, BytesIO] | None:
+    async def export_messages(
+        self, user_id: int, messages: list[Message]
+    ) -> tuple[str, BytesIO] | None:
         """Возвращает JSON-файл с историей диалога в виде байтового потока
 
         Args:
@@ -35,8 +37,13 @@ class ExportService:
 
             buffer = BytesIO(json_data.encode("utf-8"))
             buffer.name = file_name
-            logger.info(f"Экспорт истории пользователя {user_id} в память ({len(messages)} сообщений)")
+            logger.info(
+                f"Экспорт истории пользователя {user_id} в память ({len(messages)} сообщений)"
+            )
             return file_name, buffer
         except Exception as e:
-            logger.error(f"Ошибка при экспорте истории пользователя {user_id}: {e}", exc_info=True)
+            logger.error(
+                f"Ошибка при экспорте истории пользователя {user_id}: {e}",
+                exc_info=True,
+            )
             return None

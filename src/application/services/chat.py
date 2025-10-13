@@ -1,13 +1,16 @@
 import re
 
-from src.application.prompts.system_prompts import LLAMA_SYSTEM_PROMPT, QWEN_SYSTEM_PROMPT
+from src.application.prompts.system_prompts import (
+    LLAMA_SYSTEM_PROMPT,
+    QWEN_SYSTEM_PROMPT,
+)
 from src.domain.entities.message import Message, MessageRole
 from src.domain.entities.model_type import ModelType
 from src.domain.interfaces.llm import LLMGateway
 from src.domain.value_object.user_input import UserInput, TextValueObject
 from src.infrastructure.logging.logger import logger
 
-PROMPTS = {
+PROMPTS: dict[ModelType, str] = {
     ModelType.LLaMA: LLAMA_SYSTEM_PROMPT,
     ModelType.Qwen: QWEN_SYSTEM_PROMPT,
 }
@@ -55,7 +58,7 @@ class ChatService:
         ]
 
     async def handle_user_message(
-            self, history: list[Message], user_text: str
+        self, history: list[Message], user_text: str
     ) -> str | None:
         """Обрабатывает сообщение пользователя и получает ответ от модели.
 
@@ -100,8 +103,8 @@ class ChatService:
             return text
 
         text = re.sub(r"\s+", " ", text).strip()
-        text = re.sub(r'(?<!^)\s*—\s*', r'\n— ', text)
-        text = re.sub(r'\n{3,}', '\n\n', text)
-        text = re.sub(r'\b(Meanwhile|Suddenly|Then|Afterwards|Soon)\b', r'\n\n\1', text)
+        text = re.sub(r"(?<!^)\s*—\s*", r"\n— ", text)
+        text = re.sub(r"\n{3,}", "\n\n", text)
+        text = re.sub(r"\b(Meanwhile|Suddenly|Then|Afterwards|Soon)\b", r"\n\n\1", text)
 
         return text.strip()

@@ -16,7 +16,7 @@ from src.presentation.bot.middleware.error_handler_middleware import (
 
 
 def create_bot_and_dispatcher(
-        helpers: DependencyInjectionChatService, settings: Settings
+    helpers: DependencyInjectionChatService, settings: Settings
 ) -> tuple[Bot, Dispatcher]:
     bot = Bot(token=settings.bot_token)
     dp = Dispatcher()

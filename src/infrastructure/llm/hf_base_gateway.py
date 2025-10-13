@@ -22,16 +22,16 @@ class BaseHuggingFaceGateway(LLMGateway):
     """
 
     def __init__(
-            self,
-            base_url: str,
-            *,
-            temperature: float,
-            top_p: float,
-            max_tokens: int,
-            presence_penalty: float | None = None,
-            frequency_penalty: float | None = None,
-            model_name: str = "tgi",
-            max_retries: int = 2,
+        self,
+        base_url: str,
+        *,
+        temperature: float,
+        top_p: float,
+        max_tokens: int,
+        presence_penalty: float | None = None,
+        frequency_penalty: float | None = None,
+        model_name: str = "tgi",
+        max_retries: int = 2,
     ):
         """Инициализирует базовый шлюз для модели Hugging Face
 
@@ -91,10 +91,10 @@ class BaseHuggingFaceGateway(LLMGateway):
             raise
 
     def _retry_call(
-            self,
-            func: Callable[[], str | None],
-            *,
-            max_retries: int,
+        self,
+        func: Callable[[], str | None],
+        *,
+        max_retries: int,
     ) -> str | None:
         """Выполняет функцию с автоматическими повторными попытками при ошибках
 

@@ -19,11 +19,15 @@ async def export_dialog(message: Message, state: FSMContext) -> None:
     messages = data.get("messages")
 
     if not messages or isinstance(messages, list) and len(messages) == 0:
-        await message.answer("❌ Нет истории для экспорта. Начни новую историю командой `/start`")
+        await message.answer(
+            "❌ Нет истории для экспорта. Начни новую историю командой `/start`"
+        )
         return None
 
     tg_user_id: int = message.from_user.id
-    result: tuple[str, BytesIO] | None = await export_service.export_messages(tg_user_id, messages)
+    result: tuple[str, BytesIO] | None = await export_service.export_messages(
+        tg_user_id, messages
+    )
 
     if result is None:
         await message.answer("⚠️ Ошибка при экспорте истории")
